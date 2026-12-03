@@ -1,0 +1,13 @@
+use std::{io::{self, Write}, path::Path, process::{Command, Stdio}};
+
+pub fn decrypt_pdf(file: impl AsRef<Path>, password: &str) -> io::Result<Vec<u8>> {
+    if password.contains(['\n', '\r', '\0']) { return Err(io::Error::other("Invalid password format")); }
+    let mut child = Command::new("qpdf")
+        .args(["--warning-exit-0", "--password-file=-", "--decrypt"])
+        .arg(file.as_ref().canonicalize()?).arg("-")
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn()?;
+    let sent = writeln!(child.stdin.take().unwrap(), "{password}");
+    let result = child.wait_with_output()?;
+    sent?;
+    if result.status.success() { Ok(result.stdout) } else { Err(io::Error::other("Unable to unlock PDF")) }
+}
