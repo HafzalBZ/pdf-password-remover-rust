@@ -7,7 +7,7 @@ pub fn decrypt_pdf(file: impl AsRef<Path>, password: &str) -> io::Result<Vec<u8>
     let engine = engine::Engine::new()?;
     let mut child = Command::new(&engine.0)
         .args(["--warning-exit-0", "--password-file=-", "--decrypt"])
-        .arg(file.as_ref().canonicalize()?).arg("-")
+        .arg(std::path::absolute(file.as_ref())?).arg("-")
         .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn()?;
     let sent = writeln!(child.stdin.take().unwrap(), "{password}");
     let result = child.wait_with_output()?;
