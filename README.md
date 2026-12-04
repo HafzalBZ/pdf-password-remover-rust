@@ -46,6 +46,13 @@ archives before release. The Rust Dockerfile uses a toolchain that can verify
 the workspace packages together before the companion crates are published.
 Publish the five platform crates before the main library.
 
+The [main crate](https://crates.io/crates/pdf-password-remover) selects the bundle for your target:
+[Linux ARM64](https://crates.io/crates/pdf-password-remover-qpdf-linux-arm64),
+[Linux x86-64](https://crates.io/crates/pdf-password-remover-qpdf-linux-x86-64),
+[macOS ARM64](https://crates.io/crates/pdf-password-remover-qpdf-macos-arm64),
+[Intel macOS](https://crates.io/crates/pdf-password-remover-qpdf-macos-x86-64), or
+[Windows x86-64](https://crates.io/crates/pdf-password-remover-qpdf-windows-x86-64).
+
 [Browser edition](https://hafzalbz.github.io/pdf-password-remover/)
 
 ## PDF Password Remover in other languages
@@ -55,12 +62,12 @@ Publish the five platform crates before the main library.
 | JavaScript (browser) | [GitHub](https://github.com/HafzalBZ/pdf-password-remover) | [npm](https://www.npmjs.com/package/pdf-password-remover) |
 | Node.js | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-node) | [npm](https://www.npmjs.com/package/pdf-password-remover-node) |
 | Python | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-python) | [PyPI](https://pypi.org/project/hafzalbz-pdf-password-remover/) |
-| Rust | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-rust) | Pending |
+| Rust | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-rust) | [crates.io](https://crates.io/crates/pdf-password-remover) |
 | Go | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-go) | [pkg.go.dev](https://pkg.go.dev/github.com/HafzalBZ/pdf-password-remover-go@v0.1.0) |
 | C# | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-csharp) | [NuGet](https://www.nuget.org/packages/HafzalBZ.PdfPasswordRemover/0.1.0) |
 | Java | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-java) | Pending |
 | Swift | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-swift) | [Swift Package Manager (v0.1.0)](https://github.com/HafzalBZ/pdf-password-remover-swift/tree/v0.1.0) |
 | Kotlin | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-kotlin) | Pending |
 | PHP | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-php) | [Packagist](https://packagist.org/packages/hafzalbz/pdf-password-remover) |
-| Ruby | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-ruby) | Pending |
+| Ruby | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-ruby) | [RubyGems](https://rubygems.org/gems/pdf-password-remover) |
 | Dart | [GitHub](https://github.com/HafzalBZ/pdf-password-remover-dart) | [pub.dev](https://pub.dev/packages/pdf_password_remover) |
