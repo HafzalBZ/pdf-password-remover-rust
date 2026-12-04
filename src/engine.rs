@@ -1,5 +1,16 @@
 use std::{env, fs, io, path::PathBuf};
 
+#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+use pdf_password_remover_qpdf_linux_arm64::ASSETS;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+use pdf_password_remover_qpdf_linux_x86_64::ASSETS;
+#[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+use pdf_password_remover_qpdf_macos_arm64::ASSETS;
+#[cfg(all(target_os = "macos", target_arch = "x86_64"))]
+use pdf_password_remover_qpdf_macos_x86_64::ASSETS;
+#[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+use pdf_password_remover_qpdf_windows_x86_64::ASSETS;
+
 pub struct Engine(pub PathBuf, PathBuf);
 
 impl Engine {
@@ -17,14 +28,7 @@ impl Engine {
             }
         };
         let engine = Self(dir.join("qpdf.exe"), dir);
-        let assets: &[(&str, &[u8])] = &[
-            ("qpdf.exe", include_bytes!("../engine/windows-x86_64/qpdf.exe")),
-            ("qpdf30.dll", include_bytes!("../engine/windows-x86_64/qpdf30.dll")),
-            ("libgcc_s_seh-1.dll", include_bytes!("../engine/windows-x86_64/libgcc_s_seh-1.dll")),
-            ("libstdc++-6.dll", include_bytes!("../engine/windows-x86_64/libstdc++-6.dll")),
-            ("libwinpthread-1.dll", include_bytes!("../engine/windows-x86_64/libwinpthread-1.dll")),
-        ];
-        for (name, bytes) in assets {
+        for (name, bytes) in ASSETS {
             fs::write(engine.1.join(name), bytes)?;
         }
         Ok(engine)
@@ -47,29 +51,15 @@ impl Engine {
         };
         let executable = if cfg!(target_os = "macos") { dir.join("bin/qpdf") } else { dir.join("qpdf") };
         let engine = Self(executable, dir);
-        #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
-        let binary = include_bytes!("../engine/qpdf");
-        #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
-        let binary = include_bytes!("../engine/qpdf-x86_64");
-        #[cfg(target_os = "macos")]
-        let binary = {
-            #[cfg(target_arch = "aarch64")]
-            let (executable, dylib) = (
-                include_bytes!("../engine/macos-arm64/bin/qpdf"),
-                include_bytes!("../engine/macos-arm64/lib/libqpdf.30.dylib"),
-            );
-            #[cfg(target_arch = "x86_64")]
-            let (executable, dylib) = (
-                include_bytes!("../engine/macos-x86_64/bin/qpdf"),
-                include_bytes!("../engine/macos-x86_64/lib/libqpdf.30.dylib"),
-            );
-            fs::create_dir(engine.1.join("bin"))?;
-            fs::create_dir(engine.1.join("lib"))?;
-            fs::write(engine.1.join("lib/libqpdf.30.dylib"), dylib)?;
-            executable
-        };
-        fs::OpenOptions::new().write(true).create_new(true).mode(0o700)
-            .open(&engine.0)?.write_all(binary)?;
+        for (name, bytes) in ASSETS {
+            let path = engine.1.join(name);
+            if let Some(parent) = path.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            let mode = if path == engine.0 { 0o700 } else { 0o600 };
+            fs::OpenOptions::new().write(true).create_new(true).mode(mode)
+                .open(path)?.write_all(bytes)?;
+        }
         Ok(engine)
     }
 

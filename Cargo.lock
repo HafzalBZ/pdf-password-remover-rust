@@ -5,3 +5,30 @@ version = 4
 [[package]]
 name = "pdf-password-remover"
 version = "0.1.0"
+dependencies = [
+ "pdf-password-remover-qpdf-linux-arm64",
+ "pdf-password-remover-qpdf-linux-x86-64",
+ "pdf-password-remover-qpdf-macos-arm64",
+ "pdf-password-remover-qpdf-macos-x86-64",
+ "pdf-password-remover-qpdf-windows-x86-64",
+]
+
+[[package]]
+name = "pdf-password-remover-qpdf-linux-arm64"
+version = "0.1.0"
+
+[[package]]
+name = "pdf-password-remover-qpdf-linux-x86-64"
+version = "0.1.0"
+
+[[package]]
+name = "pdf-password-remover-qpdf-macos-arm64"
+version = "0.1.0"
+
+[[package]]
+name = "pdf-password-remover-qpdf-macos-x86-64"
+version = "0.1.0"
+
+[[package]]
+name = "pdf-password-remover-qpdf-windows-x86-64"
+version = "0.1.0"

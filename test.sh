@@ -5,10 +5,10 @@ if command -v qpdf >/dev/null 2>&1; then
     exit 1
 fi
 case "$(uname -s):$(uname -m)" in
-    Linux:aarch64) engine="$PWD/engine/qpdf" ;;
-    Linux:x86_64) engine="$PWD/engine/qpdf-x86_64" ;;
-    Darwin:arm64) engine="$PWD/engine/macos-arm64/bin/qpdf" ;;
-    Darwin:x86_64) engine="$PWD/engine/macos-x86_64/bin/qpdf" ;;
+    Linux:aarch64) engine="$PWD/platform/linux-arm64/assets/qpdf" ;;
+    Linux:x86_64) engine="$PWD/platform/linux-x86_64/assets/qpdf-x86_64" ;;
+    Darwin:arm64) engine="$PWD/platform/macos-arm64/assets/bin/qpdf" ;;
+    Darwin:x86_64) engine="$PWD/platform/macos-x86_64/assets/bin/qpdf" ;;
     *) echo 'Unexpected test architecture' >&2; exit 1 ;;
 esac
 work=$(mktemp -d)

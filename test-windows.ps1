@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 if (Get-Command qpdf -ErrorAction SilentlyContinue) { throw 'System qpdf must be absent from PATH' }
-$engine = (Resolve-Path 'engine/windows-x86_64/qpdf.exe').Path
+$engine = (Resolve-Path 'platform/windows-x86_64/assets/qpdf.exe').Path
 cargo build --offline
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 $command = (Resolve-Path 'target/debug/smoke.exe').Path

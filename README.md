@@ -6,6 +6,8 @@ It returns the unlocked PDF as bytes. Use it only with documents you are authori
 This build includes standalone QPDF executables for Linux ARM64 and x86-64.
 It also includes the official macOS QPDF executable and dylib for Apple Silicon
 and Intel. The macOS smoke test has been run on Apple Silicon.
+Cargo selects a companion crate for the build target. Each companion contains
+only that target's QPDF bundle. Callers add only `pdf-password-remover`.
 The package launches its bundled engine and passes passwords through standard
 input. Passwords containing carriage returns, line feeds, or NUL are rejected.
 The optional Docker checks run without a system QPDF installation.
@@ -32,11 +34,16 @@ Native Windows validation is pending.
 Rebuild the bundled engine:
 
 ```sh
-docker build --platform linux/arm64 -f Dockerfile.qpdf --output type=local,dest=engine .
+docker build --platform linux/arm64 -f Dockerfile.qpdf --output type=local,dest=platform/linux-arm64/assets .
 ```
 
-The engine directory records the upstream release and binary checksum.
+Each platform crate records the upstream release and binary checksum.
 For x86-64, export with `--platform linux/amd64` into a separate directory
-and copy its `qpdf` executable into the engine directory as `qpdf-x86_64`.
+and copy its `qpdf` executable to `platform/linux-x86_64/assets/qpdf-x86_64`.
+
+Run `cargo package --workspace` with a current Cargo release to check all six
+archives before release. The Rust Dockerfile uses a toolchain that can verify
+the workspace packages together before the companion crates are published.
+Publish the five platform crates before the main library.
 
 [Browser edition](https://hafzalbz.github.io/pdf-password-remover/)

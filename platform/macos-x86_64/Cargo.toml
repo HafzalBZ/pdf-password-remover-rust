@@ -1,0 +1,8 @@
+[package]
+name = "pdf-password-remover-qpdf-macos-x86-64"
+version = "0.1.0"
+edition = "2021"
+authors = ["HafzalBZ"]
+description = "QPDF runtime for pdf-password-remover on macos-x86_64"
+license-file = "QPDF-LICENSE.txt"
+include = ["/src", "/assets", "/QPDF-LICENSE.txt", "/PROVENANCE.txt"]

@@ -3,3 +3,26 @@ name = "pdf-password-remover"
 version = "0.1.0"
 edition = "2021"
 authors = ["HafzalBZ"]
+description = "Remove PDF encryption with a supplied password and bundled QPDF"
+license = "MIT"
+include = ["/src", "/README.md", "/LICENSE"]
+
+[workspace]
+members = ["platform/*"]
+default-members = ["."]
+resolver = "2"
+
+[target.'cfg(all(target_os = "linux", target_arch = "aarch64"))'.dependencies]
+pdf-password-remover-qpdf-linux-arm64 = { version = "=0.1.0", path = "platform/linux-arm64" }
+
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dependencies]
+pdf-password-remover-qpdf-linux-x86-64 = { version = "=0.1.0", path = "platform/linux-x86_64" }
+
+[target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
+pdf-password-remover-qpdf-macos-arm64 = { version = "=0.1.0", path = "platform/macos-arm64" }
+
+[target.'cfg(all(target_os = "macos", target_arch = "x86_64"))'.dependencies]
+pdf-password-remover-qpdf-macos-x86-64 = { version = "=0.1.0", path = "platform/macos-x86_64" }
+
+[target.'cfg(all(target_os = "windows", target_arch = "x86_64"))'.dependencies]
+pdf-password-remover-qpdf-windows-x86-64 = { version = "=0.1.0", path = "platform/windows-x86_64" }
